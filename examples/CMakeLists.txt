@@ -1,5 +1,0 @@
-add_subdirectory(000-actions)
-add_subdirectory(001-bidi-actions)
-add_subdirectory(002-chunks-from-custom-types)
-add_subdirectory(005-echo-server)
-add_subdirectory(008-webrtc)
