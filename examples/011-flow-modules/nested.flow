@@ -1,0 +1,8 @@
+from std import strformat
+
+flow test {
+  in  input: string stream "Lines to write."
+  run write_stdout(content: input | map strformat("%s\n", it))
+}
+
+export test

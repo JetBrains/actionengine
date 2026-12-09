@@ -1,0 +1,105 @@
+// Copyright 2026 The A11 Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+/**
+ * @file
+ * @brief Every installed A11 header, compiled with exceptions disabled.
+ *
+ * A11's own libraries are built `-fno-exceptions` (see the exception policy
+ * block in cpp/CMakeLists.txt), but its headers are also compiled by
+ * *consumers*, whose build may go either way. This translation unit pins the
+ * direction that is easy to break: a `try` or a `throw` added to a public
+ * header compiles fine in a build with exceptions on and fails here, which is a
+ * build error in the commit that introduced it rather than a puzzle for whoever
+ * next flips a library.
+ *
+ * The other direction -- that the headers still work *with* exceptions -- is
+ * covered by every other test in this directory, which are compiled normally.
+ *
+ * Add new public headers here. There is no automatic globbing on purpose: a
+ * header that nobody added is a header nobody promised to keep compiling.
+ */
+
+#include "a11/actions/action.h"
+#include "a11/actions/authorization.h"
+#include "a11/actions/log.h"
+#include "a11/actions/reference_mirror.h"
+#include "a11/actions/registry.h"
+#include "a11/actions/schema.h"
+#include "a11/actions/stream_reference.h"
+#include "a11/concurrency/callback_scheduler.h"
+#include "a11/concurrency/executor.h"
+#include "a11/concurrency/future.h"
+#include "a11/concurrency/inline_pump.h"
+#include "a11/data/json.h"
+#include "a11/data/msgpack.h"
+#include "a11/data/serial_tags.h"
+#include "a11/data/serializable.h"
+#include "a11/data/serialization.h"
+#include "a11/data/types.h"
+#include "a11/exception_guard.h"
+#include "a11/flow/contract.h"
+#include "a11/flow/document.h"
+#include "a11/flow/escape.h"
+#include "a11/flow/file_modules.h"
+#include "a11/flow/interactive.h"
+#include "a11/flow/internal/editor_documentation.h"
+#include "a11/flow/internal/execution.h"
+#include "a11/flow/internal/frame.h"
+#include "a11/flow/limits.h"
+#include "a11/flow/module.h"
+#include "a11/flow/regex_literal.h"
+#include "a11/flow/single_item.h"
+#include "a11/flow/temporal.h"
+#include "a11/internal/regex.h"
+#include "a11/json_codec.h"
+#include "a11/net/byte_chunking.h"
+#include "a11/net/channel_wire_stream.h"
+#include "a11/net/http/relay.h"
+#include "a11/net/in_process_wire_stream.h"
+#include "a11/net/wire_stream.h"
+#include "a11/net/wire_stream_with_recv.h"
+#include "a11/nodes/async_node.h"
+#include "a11/nodes/node_map.h"
+#include "a11/obs/span.h"
+#include "a11/obs/tracer.h"
+#include "a11/percent.h"
+#include "a11/service/service.h"
+#include "a11/service/session.h"
+#include "a11/status.h"
+#include "a11/stores/chunk_store.h"
+#include "a11/stores/local_chunk_store.h"
+#include "a11/time.h"
+#include "a11/utf8.h"
+#include "a11/uuid.h"
+#include "sdk/http/actions/http_actions.h"
+#include "sdk/http/render/protocol.h"
+#include "sdk/http/render/web_render.h"
+#include "sdk/llm_context/transform.h"
+#include "thread/boost_primitives.h"
+#include "thread/fiber.h"
+#include "thread/fiber_diagnostics.h"
+#include "thread/introspect.h"
+#include "thread/select.h"
+#include "thread/selectables.h"
+
+// Compiled, not run: the assertion is that the above parse and instantiate with
+// -fno-exceptions. A symbol keeps the archive non-empty on every toolchain.
+namespace a11::internal {
+
+bool A11HeadersCompileWithoutExceptions() {
+  return true;
+}
+
+}  // namespace a11::internal

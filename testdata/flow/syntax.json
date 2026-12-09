@@ -1,0 +1,2204 @@
+{
+  "diagnostics": [],
+  "exports": [],
+  "flows": [
+    {
+      "at": {
+        "column": 1,
+        "end": 1203,
+        "line": 30,
+        "start": 1199
+      },
+      "body": [
+        {
+          "at": {
+            "column": 3,
+            "end": 1656,
+            "line": 41,
+            "start": 1650
+          },
+          "kind": "bind",
+          "name": "search",
+          "names": [],
+          "value": {
+            "action": "web-search",
+            "args": [
+              [
+                "query",
+                {
+                  "at": {
+                    "column": 34,
+                    "end": 1689,
+                    "line": 41,
+                    "start": 1681
+                  },
+                  "kind": "pipeline",
+                  "source": {
+                    "at": {
+                      "column": 34,
+                      "end": 1689,
+                      "line": 41,
+                      "start": 1681
+                    },
+                    "kind": "name",
+                    "name": "question"
+                  },
+                  "stages": []
+                }
+              ],
+              [
+                "limit",
+                {
+                  "at": {
+                    "column": 51,
+                    "end": 1704,
+                    "line": 41,
+                    "start": 1698
+                  },
+                  "kind": "pipeline",
+                  "source": {
+                    "at": {
+                      "column": 51,
+                      "end": 1704,
+                      "line": 41,
+                      "start": 1698
+                    },
+                    "kind": "name",
+                    "name": "budget"
+                  },
+                  "stages": []
+                }
+              ]
+            ],
+            "at": {
+              "column": 12,
+              "end": 1662,
+              "line": 41,
+              "start": 1659
+            },
+            "kind": "call",
+            "mode": "run",
+            "modifiers": {
+              "action_id": null,
+              "after": [],
+              "at": {
+                "column": 58,
+                "end": 1706,
+                "line": 41,
+                "start": 1705
+              },
+              "deadline": null,
+              "forward": [],
+              "headers": [],
+              "id_into": null,
+              "kind": "call-modifiers",
+              "node_map": null,
+              "tee": false,
+              "timeout": null,
+              "timeout_expression": null
+            },
+            "tolerant": false
+          }
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1814,
+            "line": 45,
+            "start": 1809
+          },
+          "kind": "bind",
+          "name": "pages",
+          "names": [],
+          "value": {
+            "at": {
+              "column": 11,
+              "end": 1821,
+              "line": 45,
+              "start": 1817
+            },
+            "id": null,
+            "kind": "node",
+            "node_map": null
+          }
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1831,
+            "line": 46,
+            "start": 1826
+          },
+          "body": [
+            {
+              "after": [],
+              "at": {
+                "column": 5,
+                "end": 1849,
+                "line": 47,
+                "start": 1846
+              },
+              "body": [
+                {
+                  "at": {
+                    "column": 7,
+                    "end": 1892,
+                    "line": 48,
+                    "start": 1888
+                  },
+                  "kind": "bind",
+                  "name": "page",
+                  "names": [],
+                  "value": {
+                    "action": "web-fetch",
+                    "args": [
+                      [
+                        "url",
+                        {
+                          "at": {
+                            "column": 38,
+                            "end": 1922,
+                            "line": 48,
+                            "start": 1919
+                          },
+                          "kind": "pipeline",
+                          "source": {
+                            "at": {
+                              "column": 41,
+                              "end": 1923,
+                              "line": 48,
+                              "start": 1922
+                            },
+                            "base": {
+                              "at": {
+                                "column": 38,
+                                "end": 1922,
+                                "line": 48,
+                                "start": 1919
+                              },
+                              "kind": "name",
+                              "name": "hit"
+                            },
+                            "kind": "attr",
+                            "name": "url"
+                          },
+                          "stages": []
+                        }
+                      ]
+                    ],
+                    "at": {
+                      "column": 14,
+                      "end": 1898,
+                      "line": 48,
+                      "start": 1895
+                    },
+                    "kind": "call",
+                    "mode": "call",
+                    "modifiers": {
+                      "action_id": null,
+                      "after": [],
+                      "at": {
+                        "column": 46,
+                        "end": 1928,
+                        "line": 48,
+                        "start": 1927
+                      },
+                      "deadline": null,
+                      "forward": [
+                        "authorization"
+                      ],
+                      "headers": [
+                        [
+                          "accept",
+                          {
+                            "at": {
+                              "column": 26,
+                              "end": 1986,
+                              "line": 50,
+                              "start": 1975
+                            },
+                            "kind": "literal",
+                            "value": "text/html"
+                          }
+                        ]
+                      ],
+                      "id_into": null,
+                      "kind": "call-modifiers",
+                      "node_map": null,
+                      "tee": false,
+                      "timeout": {
+                        "$duration": 20.0
+                      },
+                      "timeout_expression": {
+                        "at": {
+                          "column": 19,
+                          "end": 1949,
+                          "line": 49,
+                          "start": 1946
+                        },
+                        "kind": "literal",
+                        "value": {
+                          "$duration": 20.0
+                        }
+                      }
+                    },
+                    "tolerant": true
+                  }
+                },
+                {
+                  "after": [],
+                  "at": {
+                    "column": 7,
+                    "end": 2198,
+                    "line": 55,
+                    "start": 2194
+                  },
+                  "deadline": null,
+                  "kind": "wait",
+                  "race": false,
+                  "subject": {
+                    "at": {
+                      "column": 12,
+                      "end": 2203,
+                      "line": 55,
+                      "start": 2199
+                    },
+                    "kind": "name",
+                    "name": "page"
+                  },
+                  "subjects": [],
+                  "targets": [],
+                  "timeout": null,
+                  "timeout_expression": null
+                },
+                {
+                  "after": [],
+                  "associativity": "right",
+                  "at": {
+                    "column": 7,
+                    "end": 2341,
+                    "line": 59,
+                    "start": 2338
+                  },
+                  "kind": "pipe",
+                  "pipeline": {
+                    "at": {
+                      "column": 7,
+                      "end": 2341,
+                      "line": 59,
+                      "start": 2338
+                    },
+                    "kind": "pipeline",
+                    "source": {
+                      "at": {
+                        "column": 7,
+                        "end": 2341,
+                        "line": 59,
+                        "start": 2338
+                      },
+                      "kind": "name",
+                      "name": "hit"
+                    },
+                    "stages": [
+                      {
+                        "arg": {
+                          "at": {
+                            "column": 17,
+                            "end": 2354,
+                            "line": 59,
+                            "start": 2348
+                          },
+                          "kind": "typed-value",
+                          "type": {
+                            "name": "Source",
+                            "parameters": [],
+                            "quoted": false,
+                            "sugared": false,
+                            "written": "Source"
+                          },
+                          "value": {
+                            "at": {
+                              "column": 23,
+                              "end": 2355,
+                              "line": 59,
+                              "start": 2354
+                            },
+                            "kind": "object",
+                            "pairs": [
+                              [
+                                "",
+                                {
+                                  "at": {
+                                    "column": 24,
+                                    "end": 2358,
+                                    "line": 59,
+                                    "start": 2355
+                                  },
+                                  "kind": "spread",
+                                  "value": {
+                                    "at": {
+                                      "column": 27,
+                                      "end": 2360,
+                                      "line": 59,
+                                      "start": 2358
+                                    },
+                                    "kind": "it"
+                                  }
+                                }
+                              ],
+                              [
+                                "url",
+                                {
+                                  "at": {
+                                    "column": 40,
+                                    "end": 2372,
+                                    "line": 59,
+                                    "start": 2371
+                                  },
+                                  "base": {
+                                    "at": {
+                                      "column": 38,
+                                      "end": 2371,
+                                      "line": 59,
+                                      "start": 2369
+                                    },
+                                    "kind": "it"
+                                  },
+                                  "kind": "attr",
+                                  "name": "url"
+                                }
+                              ],
+                              [
+                                "tags",
+                                {
+                                  "at": {
+                                    "column": 54,
+                                    "end": 2386,
+                                    "line": 59,
+                                    "start": 2385
+                                  },
+                                  "items": [
+                                    {
+                                      "at": {
+                                        "column": 55,
+                                        "end": 2396,
+                                        "line": 59,
+                                        "start": 2386
+                                      },
+                                      "kind": "literal",
+                                      "value": "searched"
+                                    }
+                                  ],
+                                  "kind": "list"
+                                }
+                              ]
+                            ]
+                          }
+                        },
+                        "at": {
+                          "column": 13,
+                          "end": 2347,
+                          "line": 59,
+                          "start": 2344
+                        },
+                        "into": null,
+                        "kind": "stage",
+                        "name": "map",
+                        "ordered": true,
+                        "parallel": 1,
+                        "takes": "expr",
+                        "try": false
+                      }
+                    ]
+                  },
+                  "result_category": "continuation-sink",
+                  "targets": [
+                    {
+                      "at": {
+                        "column": 71,
+                        "end": 2409,
+                        "line": 59,
+                        "start": 2402
+                      },
+                      "kind": "name",
+                      "name": "sources"
+                    }
+                  ]
+                },
+                {
+                  "after": [],
+                  "associativity": "right",
+                  "at": {
+                    "column": 7,
+                    "end": 2579,
+                    "line": 62,
+                    "start": 2575
+                  },
+                  "kind": "pipe",
+                  "pipeline": {
+                    "at": {
+                      "column": 7,
+                      "end": 2579,
+                      "line": 62,
+                      "start": 2575
+                    },
+                    "kind": "pipeline",
+                    "source": {
+                      "at": {
+                        "column": 11,
+                        "end": 2580,
+                        "line": 62,
+                        "start": 2579
+                      },
+                      "base": {
+                        "at": {
+                          "column": 7,
+                          "end": 2579,
+                          "line": 62,
+                          "start": 2575
+                        },
+                        "kind": "name",
+                        "name": "page"
+                      },
+                      "kind": "attr",
+                      "name": "text"
+                    },
+                    "stages": [
+                      {
+                        "arg": 200,
+                        "at": {
+                          "column": 19,
+                          "end": 2595,
+                          "line": 62,
+                          "start": 2587
+                        },
+                        "into": null,
+                        "kind": "stage",
+                        "name": "truncate",
+                        "ordered": true,
+                        "parallel": 1,
+                        "takes": "number",
+                        "try": false
+                      },
+                      {
+                        "arg": {
+                          "at": {
+                            "column": 43,
+                            "end": 2613,
+                            "line": 62,
+                            "start": 2611
+                          },
+                          "kind": "binary",
+                          "left": {
+                            "at": {
+                              "column": 40,
+                              "end": 2610,
+                              "line": 62,
+                              "start": 2608
+                            },
+                            "kind": "it"
+                          },
+                          "op": "!=",
+                          "right": {
+                            "at": {
+                              "column": 46,
+                              "end": 2616,
+                              "line": 62,
+                              "start": 2614
+                            },
+                            "kind": "literal",
+                            "value": ""
+                          }
+                        },
+                        "at": {
+                          "column": 34,
+                          "end": 2607,
+                          "line": 62,
+                          "start": 2602
+                        },
+                        "into": null,
+                        "kind": "stage",
+                        "name": "where",
+                        "ordered": true,
+                        "parallel": 1,
+                        "takes": "expr",
+                        "try": false
+                      },
+                      {
+                        "arg": {
+                          "arguments": [
+                            {
+                              "at": {
+                                "column": 61,
+                                "end": 2631,
+                                "line": 62,
+                                "start": 2629
+                              },
+                              "kind": "it"
+                            }
+                          ],
+                          "format": null,
+                          "level": "debug"
+                        },
+                        "at": {
+                          "column": 51,
+                          "end": 2622,
+                          "line": 62,
+                          "start": 2619
+                        },
+                        "into": null,
+                        "kind": "stage",
+                        "name": "log",
+                        "ordered": true,
+                        "parallel": 1,
+                        "takes": "log",
+                        "try": false
+                      }
+                    ]
+                  },
+                  "result_category": "continuation-sink",
+                  "targets": [
+                    {
+                      "at": {
+                        "column": 67,
+                        "end": 2640,
+                        "line": 62,
+                        "start": 2635
+                      },
+                      "kind": "name",
+                      "name": "pages"
+                    }
+                  ]
+                }
+              ],
+              "kind": "for-each",
+              "parallel": 2,
+              "pipeline": {
+                "at": {
+                  "column": 16,
+                  "end": 1863,
+                  "line": 47,
+                  "start": 1857
+                },
+                "kind": "pipeline",
+                "source": {
+                  "at": {
+                    "column": 22,
+                    "end": 1864,
+                    "line": 47,
+                    "start": 1863
+                  },
+                  "base": {
+                    "at": {
+                      "column": 16,
+                      "end": 1863,
+                      "line": 47,
+                      "start": 1857
+                    },
+                    "kind": "name",
+                    "name": "search"
+                  },
+                  "kind": "attr",
+                  "name": "hits"
+                },
+                "stages": []
+              },
+              "termination": null,
+              "variable": "hit",
+              "variables": [
+                "hit"
+              ]
+            }
+          ],
+          "kind": "nodes",
+          "name": "fetched"
+        },
+        {
+          "after": [
+            "search"
+          ],
+          "at": {
+            "column": 3,
+            "end": 2658,
+            "line": 65,
+            "start": 2653
+          },
+          "kind": "close",
+          "target": {
+            "at": {
+              "column": 9,
+              "end": 2664,
+              "line": 65,
+              "start": 2659
+            },
+            "kind": "name",
+            "name": "pages"
+          }
+        },
+        {
+          "after": [],
+          "at": {
+            "column": 3,
+            "end": 2834,
+            "line": 69,
+            "start": 2831
+          },
+          "body": [
+            {
+              "after": [],
+              "associativity": "right",
+              "at": {
+                "column": 5,
+                "end": 2891,
+                "line": 70,
+                "start": 2888
+              },
+              "kind": "pipe",
+              "pipeline": {
+                "at": {
+                  "column": 5,
+                  "end": 2891,
+                  "line": 70,
+                  "start": 2888
+                },
+                "kind": "pipeline",
+                "source": {
+                  "args": [
+                    {
+                      "at": {
+                        "column": 20,
+                        "end": 2911,
+                        "line": 70,
+                        "start": 2903
+                      },
+                      "kind": "literal",
+                      "value": "%s: %s"
+                    },
+                    {
+                      "at": {
+                        "column": 30,
+                        "end": 2916,
+                        "line": 70,
+                        "start": 2913
+                      },
+                      "kind": "name",
+                      "name": "url"
+                    },
+                    {
+                      "at": {
+                        "column": 35,
+                        "end": 2927,
+                        "line": 70,
+                        "start": 2918
+                      },
+                      "kind": "name",
+                      "name": "page_text"
+                    }
+                  ],
+                  "at": {
+                    "column": 5,
+                    "end": 2891,
+                    "line": 70,
+                    "start": 2888
+                  },
+                  "kind": "builtin",
+                  "name": "std::strformat"
+                },
+                "stages": []
+              },
+              "result_category": "continuation-sink",
+              "targets": [
+                {
+                  "at": {
+                    "column": 49,
+                    "end": 2937,
+                    "line": 70,
+                    "start": 2932
+                  },
+                  "kind": "name",
+                  "name": "notes"
+                }
+              ]
+            }
+          ],
+          "kind": "for-each",
+          "parallel": 1,
+          "pipeline": {
+            "at": {
+              "column": 25,
+              "end": 2856,
+              "line": 69,
+              "start": 2853
+            },
+            "kind": "pipeline",
+            "source": {
+              "args": [
+                {
+                  "at": {
+                    "column": 34,
+                    "end": 2867,
+                    "line": 69,
+                    "start": 2862
+                  },
+                  "kind": "name",
+                  "name": "pages"
+                },
+                {
+                  "at": {
+                    "column": 47,
+                    "end": 2876,
+                    "line": 69,
+                    "start": 2875
+                  },
+                  "base": {
+                    "at": {
+                      "column": 41,
+                      "end": 2875,
+                      "line": 69,
+                      "start": 2869
+                    },
+                    "kind": "name",
+                    "name": "search"
+                  },
+                  "kind": "attr",
+                  "name": "hits"
+                }
+              ],
+              "at": {
+                "column": 25,
+                "end": 2856,
+                "line": 69,
+                "start": 2853
+              },
+              "kind": "builtin",
+              "name": "std::zip"
+            },
+            "stages": []
+          },
+          "termination": null,
+          "variable": "page_text",
+          "variables": [
+            "page_text",
+            "url"
+          ]
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 2949,
+            "line": 72,
+            "start": 2944
+          },
+          "kind": "bind",
+          "name": "brief",
+          "names": [],
+          "value": {
+            "action": "llm-summarize",
+            "args": [
+              [
+                "question",
+                {
+                  "at": {
+                    "column": 39,
+                    "end": 2988,
+                    "line": 72,
+                    "start": 2980
+                  },
+                  "kind": "pipeline",
+                  "source": {
+                    "at": {
+                      "column": 39,
+                      "end": 2988,
+                      "line": 72,
+                      "start": 2980
+                    },
+                    "kind": "name",
+                    "name": "question"
+                  },
+                  "stages": []
+                }
+              ],
+              [
+                "pages",
+                {
+                  "at": {
+                    "column": 56,
+                    "end": 3002,
+                    "line": 72,
+                    "start": 2997
+                  },
+                  "kind": "pipeline",
+                  "source": {
+                    "at": {
+                      "column": 56,
+                      "end": 3002,
+                      "line": 72,
+                      "start": 2997
+                    },
+                    "kind": "name",
+                    "name": "pages"
+                  },
+                  "stages": []
+                }
+              ]
+            ],
+            "at": {
+              "column": 11,
+              "end": 2955,
+              "line": 72,
+              "start": 2952
+            },
+            "kind": "call",
+            "mode": "run",
+            "modifiers": {
+              "action_id": null,
+              "after": [],
+              "at": {
+                "column": 62,
+                "end": 3004,
+                "line": 72,
+                "start": 3003
+              },
+              "deadline": null,
+              "forward": [],
+              "headers": [
+                [
+                  "x-a11-deadline",
+                  {
+                    "at": {
+                      "column": 30,
+                      "end": 3041,
+                      "line": 73,
+                      "start": 3033
+                    },
+                    "kind": "name",
+                    "name": "deadline"
+                  }
+                ]
+              ],
+              "id_into": null,
+              "kind": "call-modifiers",
+              "node_map": null,
+              "tee": false,
+              "timeout": null,
+              "timeout_expression": null
+            },
+            "tolerant": false
+          }
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 3133,
+            "line": 76,
+            "start": 3126
+          },
+          "kind": "bind",
+          "name": "summary",
+          "names": [],
+          "value": {
+            "at": {
+              "column": 13,
+              "end": 3140,
+              "line": 76,
+              "start": 3136
+            },
+            "kind": "pipeline-value",
+            "optional": false,
+            "pipeline": {
+              "at": {
+                "column": 18,
+                "end": 3142,
+                "line": 76,
+                "start": 3141
+              },
+              "kind": "pipeline",
+              "source": {
+                "at": {
+                  "column": 24,
+                  "end": 3148,
+                  "line": 76,
+                  "start": 3147
+                },
+                "base": {
+                  "at": {
+                    "column": 19,
+                    "end": 3147,
+                    "line": 76,
+                    "start": 3142
+                  },
+                  "kind": "name",
+                  "name": "brief"
+                },
+                "kind": "attr",
+                "name": "summary"
+              },
+              "stages": []
+            },
+            "take": true
+          }
+        },
+        {
+          "after": [],
+          "associativity": "right",
+          "at": {
+            "column": 3,
+            "end": 3166,
+            "line": 77,
+            "start": 3159
+          },
+          "kind": "pipe",
+          "pipeline": {
+            "at": {
+              "column": 3,
+              "end": 3166,
+              "line": 77,
+              "start": 3159
+            },
+            "kind": "pipeline",
+            "source": {
+              "at": {
+                "column": 3,
+                "end": 3166,
+                "line": 77,
+                "start": 3159
+              },
+              "kind": "name",
+              "name": "summary"
+            },
+            "stages": [
+              {
+                "arg": 4096,
+                "at": {
+                  "column": 13,
+                  "end": 3174,
+                  "line": 77,
+                  "start": 3169
+                },
+                "into": null,
+                "kind": "stage",
+                "name": "chunk",
+                "ordered": true,
+                "parallel": 1,
+                "takes": "number",
+                "try": false
+              }
+            ]
+          },
+          "result_category": "continuation-sink",
+          "targets": [
+            {
+              "at": {
+                "column": 27,
+                "end": 3189,
+                "line": 77,
+                "start": 3183
+              },
+              "kind": "name",
+              "name": "frames"
+            }
+          ]
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 3343,
+            "line": 81,
+            "start": 3339
+          },
+          "kind": "bind",
+          "name": "read",
+          "names": [],
+          "value": {
+            "at": {
+              "column": 10,
+              "end": 3350,
+              "line": 81,
+              "start": 3346
+            },
+            "kind": "pipeline-value",
+            "optional": false,
+            "pipeline": {
+              "at": {
+                "column": 15,
+                "end": 3352,
+                "line": 81,
+                "start": 3351
+              },
+              "kind": "pipeline",
+              "source": {
+                "at": {
+                  "column": 15,
+                  "end": 3352,
+                  "line": 81,
+                  "start": 3351
+                },
+                "kind": "pipeline-value",
+                "optional": false,
+                "pipeline": {
+                  "at": {
+                    "column": 16,
+                    "end": 3357,
+                    "line": 81,
+                    "start": 3352
+                  },
+                  "kind": "pipeline",
+                  "source": {
+                    "at": {
+                      "column": 16,
+                      "end": 3357,
+                      "line": 81,
+                      "start": 3352
+                    },
+                    "kind": "name",
+                    "name": "pages"
+                  },
+                  "stages": [
+                    {
+                      "arg": null,
+                      "at": {
+                        "column": 24,
+                        "end": 3365,
+                        "line": 81,
+                        "start": 3360
+                      },
+                      "into": null,
+                      "kind": "stage",
+                      "name": "count",
+                      "ordered": true,
+                      "parallel": 1,
+                      "takes": "none",
+                      "try": false
+                    }
+                  ]
+                },
+                "take": false
+              },
+              "stages": []
+            },
+            "take": true
+          }
+        },
+        {
+          "after": [
+            "search"
+          ],
+          "at": {
+            "column": 3,
+            "end": 3373,
+            "line": 82,
+            "start": 3369
+          },
+          "kind": "log",
+          "log": {
+            "arguments": [
+              {
+                "at": {
+                  "column": 24,
+                  "end": 3394,
+                  "line": 82,
+                  "start": 3390
+                },
+                "kind": "name",
+                "name": "read"
+              }
+            ],
+            "format": "read %s pages",
+            "level": null
+          }
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 3412,
+            "line": 83,
+            "start": 3410
+          },
+          "condition": {
+            "at": {
+              "column": 11,
+              "end": 3419,
+              "line": 83,
+              "start": 3418
+            },
+            "kind": "binary",
+            "left": {
+              "at": {
+                "column": 6,
+                "end": 3417,
+                "line": 83,
+                "start": 3413
+              },
+              "kind": "name",
+              "name": "read"
+            },
+            "op": ">",
+            "right": {
+              "at": {
+                "column": 13,
+                "end": 3421,
+                "line": 83,
+                "start": 3420
+              },
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          "else_body": [
+            {
+              "after": [],
+              "at": {
+                "column": 5,
+                "end": 3464,
+                "line": 86,
+                "start": 3461
+              },
+              "kind": "log",
+              "log": {
+                "arguments": [
+                  {
+                    "at": {
+                      "column": 17,
+                      "end": 3496,
+                      "line": 86,
+                      "start": 3473
+                    },
+                    "kind": "literal",
+                    "value": "nothing worth reading"
+                  }
+                ],
+                "format": null,
+                "level": "warning"
+              }
+            },
+            {
+              "after": [],
+              "at": {
+                "column": 5,
+                "end": 3505,
+                "line": 87,
+                "start": 3501
+              },
+              "code": {
+                "at": {
+                  "column": 10,
+                  "end": 3515,
+                  "line": 87,
+                  "start": 3506
+                },
+                "kind": "name",
+                "name": "not_found"
+              },
+              "kind": "fail",
+              "message": {
+                "at": {
+                  "column": 20,
+                  "end": 3539,
+                  "line": 87,
+                  "start": 3516
+                },
+                "kind": "literal",
+                "value": "nothing worth reading"
+              }
+            }
+          ],
+          "kind": "if",
+          "then_body": [
+            {
+              "after": [],
+              "associativity": "right",
+              "at": {
+                "column": 5,
+                "end": 3435,
+                "line": 84,
+                "start": 3428
+              },
+              "kind": "pipe",
+              "pipeline": {
+                "at": {
+                  "column": 5,
+                  "end": 3435,
+                  "line": 84,
+                  "start": 3428
+                },
+                "kind": "pipeline",
+                "source": {
+                  "at": {
+                    "column": 5,
+                    "end": 3435,
+                    "line": 84,
+                    "start": 3428
+                  },
+                  "kind": "name",
+                  "name": "summary"
+                },
+                "stages": []
+              },
+              "result_category": "continuation-sink",
+              "targets": [
+                {
+                  "at": {
+                    "column": 16,
+                    "end": 3445,
+                    "line": 84,
+                    "start": 3439
+                  },
+                  "kind": "name",
+                  "name": "answer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 3780,
+            "line": 93,
+            "start": 3771
+          },
+          "kind": "bind",
+          "name": "page_line",
+          "names": [],
+          "value": {
+            "at": {
+              "column": 15,
+              "end": 3787,
+              "line": 93,
+              "start": 3783
+            },
+            "kind": "pipeline-value",
+            "optional": false,
+            "pipeline": {
+              "at": {
+                "column": 20,
+                "end": 3789,
+                "line": 93,
+                "start": 3788
+              },
+              "kind": "pipeline",
+              "source": {
+                "at": {
+                  "column": 21,
+                  "end": 3794,
+                  "line": 93,
+                  "start": 3789
+                },
+                "kind": "name",
+                "name": "pages"
+              },
+              "stages": []
+            },
+            "take": true
+          }
+        },
+        {
+          "after": [],
+          "associativity": "right",
+          "at": {
+            "column": 3,
+            "end": 3801,
+            "line": 94,
+            "start": 3798
+          },
+          "kind": "pipe",
+          "pipeline": {
+            "at": {
+              "column": 3,
+              "end": 3801,
+              "line": 94,
+              "start": 3798
+            },
+            "kind": "pipeline",
+            "source": {
+              "args": [
+                {
+                  "at": {
+                    "column": 18,
+                    "end": 3824,
+                    "line": 94,
+                    "start": 3813
+                  },
+                  "kind": "literal",
+                  "value": "first: %s"
+                },
+                {
+                  "at": {
+                    "column": 31,
+                    "end": 3835,
+                    "line": 94,
+                    "start": 3826
+                  },
+                  "kind": "name",
+                  "name": "page_line"
+                }
+              ],
+              "at": {
+                "column": 3,
+                "end": 3801,
+                "line": 94,
+                "start": 3798
+              },
+              "kind": "builtin",
+              "name": "std::strformat"
+            },
+            "stages": []
+          },
+          "result_category": "continuation-sink",
+          "targets": [
+            {
+              "at": {
+                "column": 45,
+                "end": 3845,
+                "line": 94,
+                "start": 3840
+              },
+              "kind": "name",
+              "name": "notes"
+            }
+          ]
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 3857,
+            "line": 95,
+            "start": 3848
+          },
+          "kind": "bind",
+          "name": "page_line",
+          "names": [],
+          "value": {
+            "at": {
+              "column": 15,
+              "end": 3864,
+              "line": 95,
+              "start": 3860
+            },
+            "kind": "pipeline-value",
+            "optional": false,
+            "pipeline": {
+              "at": {
+                "column": 20,
+                "end": 3866,
+                "line": 95,
+                "start": 3865
+              },
+              "kind": "pipeline",
+              "source": {
+                "at": {
+                  "column": 21,
+                  "end": 3871,
+                  "line": 95,
+                  "start": 3866
+                },
+                "kind": "name",
+                "name": "pages"
+              },
+              "stages": []
+            },
+            "take": true
+          }
+        },
+        {
+          "after": [],
+          "associativity": "right",
+          "at": {
+            "column": 3,
+            "end": 3878,
+            "line": 96,
+            "start": 3875
+          },
+          "kind": "pipe",
+          "pipeline": {
+            "at": {
+              "column": 3,
+              "end": 3878,
+              "line": 96,
+              "start": 3875
+            },
+            "kind": "pipeline",
+            "source": {
+              "args": [
+                {
+                  "at": {
+                    "column": 18,
+                    "end": 3902,
+                    "line": 96,
+                    "start": 3890
+                  },
+                  "kind": "literal",
+                  "value": "second: %s"
+                },
+                {
+                  "at": {
+                    "column": 32,
+                    "end": 3913,
+                    "line": 96,
+                    "start": 3904
+                  },
+                  "kind": "name",
+                  "name": "page_line"
+                }
+              ],
+              "at": {
+                "column": 3,
+                "end": 3878,
+                "line": 96,
+                "start": 3875
+              },
+              "kind": "builtin",
+              "name": "std::strformat"
+            },
+            "stages": []
+          },
+          "result_category": "continuation-sink",
+          "targets": [
+            {
+              "at": {
+                "column": 46,
+                "end": 3923,
+                "line": 96,
+                "start": 3918
+              },
+              "kind": "name",
+              "name": "notes"
+            }
+          ]
+        },
+        {
+          "after": [],
+          "associativity": "right",
+          "at": {
+            "column": 3,
+            "end": 4216,
+            "line": 102,
+            "start": 4211
+          },
+          "kind": "pipe",
+          "pipeline": {
+            "at": {
+              "column": 3,
+              "end": 4216,
+              "line": 102,
+              "start": 4211
+            },
+            "kind": "pipeline",
+            "source": {
+              "at": {
+                "column": 3,
+                "end": 4216,
+                "line": 102,
+                "start": 4211
+              },
+              "kind": "name",
+              "name": "pages"
+            },
+            "stages": [
+              {
+                "arg": "{title:line}",
+                "at": {
+                  "column": 11,
+                  "end": 4224,
+                  "line": 102,
+                  "start": 4219
+                },
+                "into": null,
+                "kind": "stage",
+                "name": "match",
+                "ordered": true,
+                "parallel": 1,
+                "takes": "string",
+                "try": false
+              },
+              {
+                "arg": {
+                  "at": {
+                    "column": 40,
+                    "end": 4249,
+                    "line": 102,
+                    "start": 4248
+                  },
+                  "base": {
+                    "at": {
+                      "column": 38,
+                      "end": 4248,
+                      "line": 102,
+                      "start": 4246
+                    },
+                    "kind": "it"
+                  },
+                  "kind": "attr",
+                  "name": "title"
+                },
+                "at": {
+                  "column": 34,
+                  "end": 4245,
+                  "line": 102,
+                  "start": 4242
+                },
+                "into": null,
+                "kind": "stage",
+                "name": "map",
+                "ordered": true,
+                "parallel": 1,
+                "takes": "expr",
+                "try": false
+              }
+            ]
+          },
+          "result_category": "continuation-sink",
+          "targets": [
+            {
+              "at": {
+                "column": 50,
+                "end": 4263,
+                "line": 102,
+                "start": 4258
+              },
+              "kind": "name",
+              "name": "notes"
+            }
+          ]
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 4270,
+            "line": 103,
+            "start": 4266
+          },
+          "kind": "bind",
+          "name": "head",
+          "names": [
+            "tail"
+          ],
+          "value": {
+            "at": {
+              "column": 16,
+              "end": 4283,
+              "line": 103,
+              "start": 4279
+            },
+            "kind": "pipeline-value",
+            "optional": false,
+            "pipeline": {
+              "at": {
+                "column": 21,
+                "end": 4285,
+                "line": 103,
+                "start": 4284
+              },
+              "kind": "pipeline",
+              "source": {
+                "args": [
+                  {
+                    "at": {
+                      "column": 33,
+                      "end": 4317,
+                      "line": 103,
+                      "start": 4296
+                    },
+                    "kind": "literal",
+                    "value": "{head}. {tail:rest}"
+                  },
+                  {
+                    "at": {
+                      "column": 56,
+                      "end": 4326,
+                      "line": 103,
+                      "start": 4319
+                    },
+                    "kind": "name",
+                    "name": "summary"
+                  }
+                ],
+                "at": {
+                  "column": 22,
+                  "end": 4288,
+                  "line": 103,
+                  "start": 4285
+                },
+                "kind": "builtin",
+                "name": "std::match"
+              },
+              "stages": []
+            },
+            "take": true
+          }
+        },
+        {
+          "after": [],
+          "associativity": "right",
+          "at": {
+            "column": 3,
+            "end": 4334,
+            "line": 104,
+            "start": 4331
+          },
+          "kind": "pipe",
+          "pipeline": {
+            "at": {
+              "column": 3,
+              "end": 4334,
+              "line": 104,
+              "start": 4331
+            },
+            "kind": "pipeline",
+            "source": {
+              "args": [
+                {
+                  "at": {
+                    "column": 18,
+                    "end": 4356,
+                    "line": 104,
+                    "start": 4346
+                  },
+                  "kind": "literal",
+                  "value": "%s || %s"
+                },
+                {
+                  "at": {
+                    "column": 30,
+                    "end": 4362,
+                    "line": 104,
+                    "start": 4358
+                  },
+                  "kind": "name",
+                  "name": "head"
+                },
+                {
+                  "at": {
+                    "column": 36,
+                    "end": 4368,
+                    "line": 104,
+                    "start": 4364
+                  },
+                  "kind": "name",
+                  "name": "tail"
+                }
+              ],
+              "at": {
+                "column": 3,
+                "end": 4334,
+                "line": 104,
+                "start": 4331
+              },
+              "kind": "builtin",
+              "name": "std::strformat"
+            },
+            "stages": []
+          },
+          "result_category": "continuation-sink",
+          "targets": [
+            {
+              "at": {
+                "column": 45,
+                "end": 4378,
+                "line": 104,
+                "start": 4373
+              },
+              "kind": "name",
+              "name": "notes"
+            }
+          ]
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 4646,
+            "line": 110,
+            "start": 4639
+          },
+          "kind": "bind",
+          "name": "checked",
+          "names": [],
+          "value": {
+            "at": {
+              "column": 13,
+              "end": 4652,
+              "line": 110,
+              "start": 4649
+            },
+            "body": [
+              {
+                "at": {
+                  "column": 5,
+                  "end": 4661,
+                  "line": 111,
+                  "start": 4659
+                },
+                "condition": {
+                  "at": {
+                    "column": 13,
+                    "end": 4668,
+                    "line": 111,
+                    "start": 4667
+                  },
+                  "kind": "binary",
+                  "left": {
+                    "at": {
+                      "column": 8,
+                      "end": 4666,
+                      "line": 111,
+                      "start": 4662
+                    },
+                    "kind": "name",
+                    "name": "read"
+                  },
+                  "op": ">",
+                  "right": {
+                    "at": {
+                      "column": 15,
+                      "end": 4675,
+                      "line": 111,
+                      "start": 4669
+                    },
+                    "kind": "name",
+                    "name": "budget"
+                  }
+                },
+                "else_body": [],
+                "kind": "if",
+                "then_body": [
+                  {
+                    "after": [],
+                    "at": {
+                      "column": 7,
+                      "end": 4688,
+                      "line": 112,
+                      "start": 4684
+                    },
+                    "code": {
+                      "at": {
+                        "column": 12,
+                        "end": 4707,
+                        "line": 112,
+                        "start": 4689
+                      },
+                      "kind": "name",
+                      "name": "resource_exhausted"
+                    },
+                    "kind": "fail",
+                    "message": {
+                      "at": {
+                        "column": 31,
+                        "end": 4744,
+                        "line": 112,
+                        "start": 4708
+                      },
+                      "kind": "literal",
+                      "value": "more pages than the budget allowed"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": "block",
+            "tolerant": true
+          }
+        },
+        {
+          "after": [],
+          "associativity": "right",
+          "at": {
+            "column": 3,
+            "end": 4760,
+            "line": 115,
+            "start": 4757
+          },
+          "kind": "pipe",
+          "pipeline": {
+            "at": {
+              "column": 3,
+              "end": 4760,
+              "line": 115,
+              "start": 4757
+            },
+            "kind": "pipeline",
+            "source": {
+              "args": [
+                {
+                  "at": {
+                    "column": 18,
+                    "end": 4785,
+                    "line": 115,
+                    "start": 4772
+                  },
+                  "kind": "literal",
+                  "value": "checked: %s"
+                },
+                {
+                  "at": {
+                    "column": 40,
+                    "end": 4795,
+                    "line": 115,
+                    "start": 4794
+                  },
+                  "base": {
+                    "at": {
+                      "column": 33,
+                      "end": 4794,
+                      "line": 115,
+                      "start": 4787
+                    },
+                    "kind": "name",
+                    "name": "checked"
+                  },
+                  "kind": "attr",
+                  "name": "ok"
+                }
+              ],
+              "at": {
+                "column": 3,
+                "end": 4760,
+                "line": 115,
+                "start": 4757
+              },
+              "kind": "builtin",
+              "name": "std::strformat"
+            },
+            "stages": []
+          },
+          "result_category": "continuation-sink",
+          "targets": [
+            {
+              "at": {
+                "column": 48,
+                "end": 4807,
+                "line": 115,
+                "start": 4802
+              },
+              "kind": "name",
+              "name": "notes"
+            }
+          ]
+        }
+      ],
+      "declaration": false,
+      "description": "Read a few pages and answer from them.",
+      "entry": false,
+      "exported": false,
+      "headers": [
+        {
+          "alias": "deadline",
+          "at": {
+            "column": 3,
+            "end": 1571,
+            "line": 38,
+            "start": 1565
+          },
+          "default": null,
+          "description": "",
+          "kind": "header",
+          "name": "x-a11-deadline"
+        },
+        {
+          "alias": "budget",
+          "at": {
+            "column": 3,
+            "end": 1609,
+            "line": 39,
+            "start": 1603
+          },
+          "default": 3,
+          "description": "",
+          "kind": "header",
+          "name": "x-a11-budget"
+        }
+      ],
+      "kind": "flow",
+      "name": "example",
+      "ports": [
+        {
+          "at": {
+            "column": 3,
+            "end": 1270,
+            "line": 32,
+            "start": 1268
+          },
+          "description": "What to find out.",
+          "direction": "inputs",
+          "kind": "port",
+          "name": "question",
+          "required": true,
+          "type": {
+            "name": "string",
+            "parameters": [],
+            "quoted": false,
+            "sugared": false,
+            "written": "string"
+          },
+          "unary": true
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1324,
+            "line": 34,
+            "start": 1321
+          },
+          "description": "The answer.",
+          "direction": "outputs",
+          "kind": "port",
+          "name": "answer",
+          "required": false,
+          "type": {
+            "name": "string",
+            "parameters": [],
+            "quoted": false,
+            "sugared": false,
+            "written": "string"
+          },
+          "unary": true
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1367,
+            "line": 35,
+            "start": 1364
+          },
+          "description": "Where it came from.",
+          "direction": "outputs",
+          "kind": "port",
+          "name": "sources",
+          "required": false,
+          "type": {
+            "name": "Source",
+            "parameters": [],
+            "quoted": false,
+            "sugared": false,
+            "written": "Source"
+          },
+          "unary": false
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1418,
+            "line": 36,
+            "start": 1415
+          },
+          "description": "Each page, against the source it came from.",
+          "direction": "outputs",
+          "kind": "port",
+          "name": "notes",
+          "required": false,
+          "type": {
+            "name": "string",
+            "parameters": [],
+            "quoted": false,
+            "sugared": false,
+            "written": "string"
+          },
+          "unary": false
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1493,
+            "line": 37,
+            "start": 1490
+          },
+          "description": "The answer, in pieces small enough to send.",
+          "direction": "outputs",
+          "kind": "port",
+          "name": "frames",
+          "required": false,
+          "type": {
+            "name": "string",
+            "parameters": [],
+            "quoted": false,
+            "sugared": false,
+            "written": "string"
+          },
+          "unary": false
+        }
+      ]
+    }
+  ],
+  "format": "flow.syntax/v1",
+  "imports": [],
+  "modules": [],
+  "source": "testdata/flow/example.flow",
+  "structs": [
+    {
+      "at": {
+        "column": 1,
+        "end": 908,
+        "line": 19,
+        "start": 902
+      },
+      "description": "Where an answer came from.",
+      "exported": false,
+      "fields": [
+        {
+          "at": {
+            "column": 3,
+            "end": 963,
+            "line": 21,
+            "start": 960
+          },
+          "description": "The page.",
+          "kind": "field",
+          "name": "url",
+          "pattern": "^https?://",
+          "required": true,
+          "type": {
+            "name": "string",
+            "parameters": [],
+            "quoted": false,
+            "sugared": false,
+            "written": "string"
+          },
+          "unique": false
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1025,
+            "line": 22,
+            "start": 1020
+          },
+          "description": "",
+          "kind": "field",
+          "name": "title",
+          "range": {
+            "maximum": 200,
+            "minimum": 1
+          },
+          "required": false,
+          "type": {
+            "name": "string",
+            "parameters": [],
+            "quoted": false,
+            "sugared": false,
+            "written": "string"
+          },
+          "unique": false
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1048,
+            "line": 23,
+            "start": 1044
+          },
+          "description": "",
+          "kind": "field",
+          "name": "tags",
+          "required": false,
+          "type": {
+            "name": "list",
+            "parameters": [
+              {
+                "name": "string",
+                "parameters": [],
+                "quoted": false,
+                "sugared": false,
+                "written": "string"
+              }
+            ],
+            "quoted": false,
+            "sugared": true,
+            "written": "string[]"
+          },
+          "unique": true
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1074,
+            "line": 24,
+            "start": 1070
+          },
+          "default": 0.5,
+          "description": "",
+          "kind": "field",
+          "name": "rank",
+          "range": {
+            "maximum": 1,
+            "minimum": 0
+          },
+          "required": false,
+          "type": {
+            "name": "number",
+            "parameters": [],
+            "quoted": false,
+            "sugared": false,
+            "written": "number"
+          },
+          "unique": false
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1108,
+            "line": 25,
+            "start": 1104
+          },
+          "default": "page",
+          "description": "",
+          "kind": "field",
+          "name": "kind",
+          "one_of": [
+            "page",
+            "paper"
+          ],
+          "required": false,
+          "type": {
+            "name": "string",
+            "parameters": [],
+            "quoted": false,
+            "sugared": false,
+            "written": "string"
+          },
+          "unique": false
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1165,
+            "line": 26,
+            "start": 1161
+          },
+          "description": "",
+          "kind": "field",
+          "name": "seen",
+          "required": false,
+          "type": {
+            "name": "std::time",
+            "parameters": [],
+            "quoted": false,
+            "sugared": false,
+            "written": "std::time"
+          },
+          "unique": false
+        },
+        {
+          "at": {
+            "column": 3,
+            "end": 1187,
+            "line": 27,
+            "start": 1181
+          },
+          "description": "",
+          "kind": "field",
+          "name": "parent",
+          "required": false,
+          "type": {
+            "name": "Source",
+            "parameters": [],
+            "quoted": false,
+            "sugared": false,
+            "written": "Source"
+          },
+          "unique": false
+        }
+      ],
+      "kind": "struct",
+      "name": "Source"
+    }
+  ]
+}

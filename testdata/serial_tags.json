@@ -1,0 +1,66 @@
+{
+  "_comment": [
+    "The canonical A11 serialization tags, once, for every language.",
+    "A tag is what identifies a type on the wire: the `type` parameter of a",
+    "chunk's MIME type. It is the only place a type is ever named -- nothing",
+    "inside a payload repeats it, and a value the format already describes",
+    "(an object, an array, a string) carries no tag at all. Each language",
+    "keeps its own constants (a11/data/serial_tags.py,",
+    "cpp/a11/data/serial_tags.h, js/src/serial_tags.ts,",
+    "kotlin/src/main/kotlin/a11/SerialTags.kt) and asserts them against this",
+    "file in its test suite, so a tag renamed in one language and forgotten in",
+    "another fails a test instead of a conversation.",
+    "Keys are language-neutral names for the concept; values are the wire tags.",
+    "",
+    "`media_types` is the other half of the same contract: which media type each",
+    "language uses for the values whose type the media type itself describes.",
+    "text/plain is UTF-8 text and application/octet-stream is bytes, and a chunk",
+    "using either carries no `type` parameter and no framing inside the payload --",
+    "the bytes on the wire are the value. Those two are the defaults for a string",
+    "and for a byte array in every language that tells them apart; C++, whose",
+    "std::string is bytes, defaults to application/octet-stream and takes",
+    "text/plain when asked."
+  ],
+  "media_types": {
+    "json": "application/json",
+    "msgpack": "application/x-msgpack",
+    "text": "text/plain",
+    "bytes": "application/octet-stream"
+  },
+  "core": {
+    "chunk_metadata": "a11.ChunkMetadata",
+    "chunk": "a11.Chunk",
+    "node_ref": "a11.NodeRef",
+    "node_fragment": "a11.NodeFragment",
+    "port": "a11.Port",
+    "action_message": "a11.ActionMessage",
+    "wire_message": "a11.WireMessage",
+    "status": "a11.Status",
+    "time": "a11.Time",
+    "duration": "a11.Duration"
+  },
+  "sdk": {
+    "interaction": "a11.sdk.Interaction",
+    "peer": "a11.sdk.Peer",
+    "action_config": "a11.sdk.ActionConfig",
+    "usage_metadata": "a11.sdk.UsageMetadata",
+    "interact_with_claude_config": "a11.sdk.InteractWithClaudeConfig",
+    "interact_with_claude_code_config": "a11.sdk.InteractWithClaudeCodeConfig",
+    "interact_with_gemini_config": "a11.sdk.InteractWithGeminiConfig",
+    "interact_with_gpt_config": "a11.sdk.InteractWithGptConfig",
+    "interact_with_codex_config": "a11.sdk.InteractWithCodexConfig",
+    "interact_with_ollama_config": "a11.sdk.InteractWithOllamaConfig",
+    "interact_with_openrouter_config": "a11.sdk.InteractWithOpenRouterConfig",
+    "interact_with_vllm_config": "a11.sdk.InteractWithVllmConfig",
+    "interact_with_gemma_config": "a11.sdk.InteractWithGemmaConfig"
+  },
+  "audio": {
+    "audio_buffer": "a11.sdk.AudioBuffer",
+    "audio_input_options": "a11.sdk.AudioInputOptions",
+    "speech_recognizer_options": "a11.sdk.SpeechRecognizerOptions",
+    "audio_device_info": "a11.sdk.AudioDeviceInfo",
+    "audio_control_event": "a11.sdk.AudioControlEvent",
+    "audio_capture_event": "a11.sdk.AudioCaptureEvent",
+    "transcription_event": "a11.sdk.TranscriptionEvent"
+  }
+}

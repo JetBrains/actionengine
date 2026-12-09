@@ -1,0 +1,77 @@
+# Copyright 2026 The A11 Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Failures a composition expects, and nodes it keeps for itself.
+#
+# `try call` says a step may fail without taking the flow down; `wait` is how the
+# flow finds out what happened; and `fail` is how it gives up on its own terms.
+
+flow resilient-read {
+  describe "Read the first candidate that works, and report on the rest."
+  in  urls: string stream required "Candidates, best first."
+
+  out text:  string        "The first one that could be read."
+  out tried: object stream "What happened to each candidate."
+
+  bool found = false
+  for url in urls {
+    page = try run web-fetch(url: url)
+    std::status outcome = wait page
+    {url: url, ok: outcome.ok, why: outcome.message} -> tried
+    if outcome.ok {
+      page.text | truncate 120 -> text
+      found = true
+    }
+  } until found
+  if not found {
+    fail not_found "none of the candidates could be read"
+  }
+}
+
+flow annotated-read {
+  describe "Read one page, keeping the notes the reader made on the way."
+  in  url: string required
+
+  out summary:  string
+  out progress: string stream
+
+  # The reader is told which node to report progress into, so its notes arrive
+  # here as it works rather than after it finishes.
+  seen = node()
+  page = run web-fetch(url: url)
+  reader = run take-notes(pages: page.text | truncate 200)
+      with "x-a11-progress-node": seen.id
+  reader.summary -> summary
+  seen -> progress
+
+  # The reader was lent the node; the flow that lent it says when it is over.
+  close seen after reader
+}
+
+flow strict-read {
+  describe "Read a page, and translate a failure into the caller's terms."
+  in  url: string required
+
+  out text: string
+
+  page = try run web-fetch(url: url)
+  std::status outcome = wait page
+  if outcome.ok {
+    page.text | truncate 60 -> text
+  } else {
+    # Either raise what happened as it stands, with `fail outcome`, or say it
+    # again in terms the caller can act on.
+    fail invalid_argument outcome.message
+  }
+}

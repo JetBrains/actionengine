@@ -1,0 +1,92 @@
+# Copyright 2026 The A11 Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: Documentation
+
+# Builds Python, TypeScript, and C++ documentation and deploys one Pages site.
+# The Python site is produced statically by MkDocs + mkdocstrings (griffe reads
+# the a11/ source and the a11/_native/ stubs directly, so no native build is
+# needed), and the C++ reference by Doxygen. A separate job keeps them honest.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wasm:
+    uses: ./.github/workflows/wasm.yml
+
+  build:
+    needs: wasm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Doxygen and Graphviz
+        run: sudo apt-get update && sudo apt-get install -y doxygen graphviz
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: js/package-lock.json
+
+      - name: Install TypeScript documentation tooling
+        run: npm ci --prefix js
+
+      - name: Download tested WASM SDK assets
+        uses: actions/download-artifact@v4
+        with:
+          name: a11-js-dist
+          path: js/dist
+
+      - name: Install documentation tooling
+        run: pip install mkdocs-material "mkdocstrings[python]" griffe
+
+      - name: Build site (Python + TypeScript + C++)
+        env:
+          A11_ANALYTICS_ENDPOINT: ${{ secrets.A11_ANALYTICS_ENDPOINT }}
+        run: doc/build.sh --strict
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: doc/site
+
+  deploy:
+    # Only publish from the default branch; PRs just build to catch breakage.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

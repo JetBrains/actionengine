@@ -1,0 +1,72 @@
+# Copyright 2026 The A11 Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: Stub freshness
+
+# Verifies that the a11/_native/ stub package matches what
+# scripts/generate_stubs.py produces from the built extension, so the checked-in
+# stubs (the contract IDEs and the docs read) never drift from the bindings. This requires compiling the native
+# module, so it reuses the same static-dependency bootstrap as the wheel build.
+
+on:
+  pull_request:
+    paths:
+      - "cpp/**"
+      - "a11/**"
+      - "scripts/generate_stubs.py"
+      - "a11/_native/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    env:
+      A11_WHEEL_ARCH: x86_64
+      A11_DEPS_PREFIX: /tmp/a11-deps
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build pkg-config perl
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Bootstrap static C++ dependencies
+        run: |
+          echo "CMAKE_PREFIX_PATH=${A11_DEPS_PREFIX}" >> "$GITHUB_ENV"
+          echo "OPENSSL_ROOT_DIR=${A11_DEPS_PREFIX}" >> "$GITHUB_ENV"
+          echo "PKG_CONFIG_PATH=${A11_DEPS_PREFIX}/lib/pkgconfig" >> "$GITHUB_ENV"
+          bash scripts/bootstrap_wheel_deps.sh
+
+      - name: Build the editable extension
+        env:
+          CMAKE_ARGS: >-
+            -DA11_REQUIRE_STATIC_DEPS=ON -DA11_FETCH_MISSING_DEPS=ON
+            -DA11_DEPS_PREFIX=/tmp/a11-deps
+            -DCMAKE_PREFIX_PATH=/tmp/a11-deps
+            -DOPENSSL_ROOT_DIR=/tmp/a11-deps
+        run: uv sync --locked --group dev
+
+      - name: Verify the stub is fresh
+        run: uv run python scripts/generate_stubs.py --check

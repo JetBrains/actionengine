@@ -1,0 +1,221 @@
+/**
+ * Copyright 2026 The A11 Authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/**
+ * Turn an interaction's tool calls into nested action runs. Ported from
+ * `a11/sdk/llm_tools/runner.py`.
+ *
+ * {@link getToolDefinitions} surfaces the allow-listed registry actions to a
+ * model as JSON-Schema tools; {@link executeActionsFromInteraction} runs the
+ * actions a model asked for and collects their outputs. Both return
+ * {@link StatusOr} and never throw.
+ */
+
+import {GraphAction} from '../runtime_graph.js';
+import {ActionRegistry as RuntimeActionRegistry}
+  from '../runtime_registry.js';
+import { NodeFragment } from '../data.js';
+import {
+  invalidArgumentError,
+  isOk,
+  notFoundError,
+  permissionDeniedError,
+  statusFromUnknown,
+  type StatusOr,
+} from '../status.js';
+import { WHOLE_JSON_OUTPUT } from '../action_schema.js';
+import {
+  actionNameMatchesAllowed,
+  getAllowedLlmActionPatterns,
+  type Interaction,
+} from './llm.js';
+import { ToolAdapter, type PortValueSchemas } from './tool_adapter.js';
+
+/** One tool definition surfaced to a model. */
+export interface ToolDefinition {
+  /** Registered action name exposed to the model. */
+  name: string;
+  /** Model-facing action description. */
+  description: string;
+  /** JSON Schema for the model-supplied arguments. */
+  input_schema: Record<string, unknown>;
+}
+
+/** Minimal shape of an interaction's `action_calls` entries. */
+export interface ActionCall {
+  /** Registered action name selected by the model. */
+  name: string;
+  /** Provider call id used to associate inputs and outputs. */
+  id: string;
+}
+
+/** Build model tool definitions for the allow-listed registry actions. */
+export async function getToolDefinitions(
+  registry: RuntimeActionRegistry,
+  allowedActions: readonly string[] = [],
+  portSchemas: Readonly<Record<string, PortValueSchemas>> = {},
+): Promise<StatusOr<ToolDefinition[]>> {
+  const definitions: ToolDefinition[] = [];
+  for (const name of allowedActions) {
+    const schema = await registry.getSchema(name);
+    if (!isOk(schema)) {
+      // A missing action is skipped; any other failure is propagated, matching
+      // the Python NOT_FOUND handling.
+      if (schema.code === notFoundError().code) continue;
+      return schema;
+    }
+    const adapter = new ToolAdapter(schema, portSchemas[schema.name] ?? {});
+    const inputSchema = adapter.getInputSchema();
+    if (!isOk(inputSchema)) return inputSchema;
+    definitions.push({
+      name: schema.name,
+      description: schema.description,
+      input_schema: inputSchema,
+    });
+  }
+  return definitions;
+}
+
+function readActionCalls(interaction: Interaction): StatusOr<ActionCall[]> {
+  const calls: ActionCall[] = [];
+  for (const call of interaction.action_calls ?? []) {
+    if (!call.name || !call.id) {
+      return invalidArgumentError('Each action call needs a name and id.');
+    }
+    calls.push({ name: call.name, id: call.id });
+  }
+  return calls;
+}
+
+/**
+ * Run every allow-listed action call in `interaction` as a nested action and
+ * return the produced output fragments, keyed by the nested action's call id.
+ */
+export async function executeActionsFromInteraction(
+  interaction: Interaction,
+  action: GraphAction,
+  _registry: RuntimeActionRegistry | null = null,
+  options: {timeoutMs?: number} = {},
+): Promise<StatusOr<Record<string, NodeFragment[]>>> {
+  return executeNativeActionsFromInteraction(interaction, action, options);
+}
+
+async function executeNativeActionsFromInteraction(
+    interaction: Interaction, action: GraphAction,
+    options: {timeoutMs?: number}):
+    Promise<StatusOr<Record<string, NodeFragment[]>>> {
+  try {
+    const allowedPatterns = await getAllowedLlmActionPatterns(action);
+    if (!isOk(allowedPatterns)) return allowedPatterns;
+    const calls = readActionCalls(interaction);
+    if (!isOk(calls)) return calls;
+    const nestedActions: GraphAction[] = [];
+    for (const call of calls) {
+      const allowed = actionNameMatchesAllowed(call.name, allowedPatterns);
+      if (!isOk(allowed)) return allowed;
+      if (!allowed) {
+        return permissionDeniedError(`Action ${call.name} is not allowed`);
+      }
+      const nested = await action.makeNested(call.name, {id: call.id});
+      if (!isOk(nested)) return nested;
+      const started = await nested.run();
+      if (!isOk(started)) return started;
+      for (const fragment of interaction.action_inputs?.[call.id] ?? []) {
+        if (!(fragment instanceof NodeFragment)) {
+          return invalidArgumentError(
+            'Action input fragments must be NodeFragment instances.');
+        }
+        const port = await nested.getInput(fragment.id);
+        if (!isOk(port)) return port;
+        const stored = await port.putFragment(new NodeFragment({
+          id: port.getId(), data: fragment.data, seq: fragment.seq,
+          continued: fragment.continued,
+        }));
+        if (!isOk(stored)) return stored;
+      }
+      const schema = await nested.getSchema();
+      if (!isOk(schema)) return schema;
+      for (const [inputName, portSchema] of schema.inputs) {
+        if (portSchema.autofills.length > 0) continue;
+        const port = await nested.getInput(inputName);
+        if (!isOk(port)) return port;
+        const closed = await port.close();
+        if (!isOk(closed)) return closed;
+      }
+      nestedActions.push(nested);
+    }
+    for (const nested of nestedActions) {
+      const waited = await nested.wait(options.timeoutMs);
+      if (!isOk(waited)) return waited;
+    }
+    const allOutputs: Record<string, NodeFragment[]> = {};
+    for (const nested of nestedActions) {
+      const gathered = await gatherActionOutputs(nested);
+      if (!isOk(gathered)) return gathered;
+      allOutputs[nested.getId()] = gathered;
+    }
+    return allOutputs;
+  } catch (error) {
+    return statusFromUnknown(error,
+      'Executing native actions from interaction raised an exception.');
+  }
+}
+
+async function gatherActionOutputs(nested: GraphAction):
+    Promise<StatusOr<NodeFragment[]>> {
+  const schema = await nested.getSchema();
+  if (!isOk(schema)) return schema;
+  const perOutput: Record<string, NodeFragment[]> = {};
+  for (const outputName of schema.outputs.keys()) {
+    const node = await nested.getOutput(outputName, false);
+    if (!isOk(node)) return node;
+    const fragments: NodeFragment[] = [];
+    while (true) {
+      const fragment = await node.nextFragment();
+      if (!isOk(fragment)) return fragment;
+      if (fragment === null) break;
+      if (outputName === 'usage_sources') continue;
+      fragment.id = outputName;
+      fragment.continued = true;
+      fragments.push(fragment);
+    }
+    const last = fragments[fragments.length - 1];
+    if (last !== undefined) last.continued = false;
+    perOutput[outputName] = fragments;
+  }
+
+  const substitutions = schema.outputToJsonField;
+  const mappedNames = [...substitutions.keys()];
+  const collected: NodeFragment[] = [];
+  if (substitutions.size === 1 && substitutions.get(mappedNames[0]!) === WHOLE_JSON_OUTPUT) {
+    for (const fragment of perOutput[mappedNames[0]!] ?? []) {
+      fragment.id = '_';
+      collected.push(fragment);
+    }
+    return collected;
+  }
+
+  for (const [outputName, fragments] of Object.entries(perOutput)) {
+    let mapTo: string | undefined = outputName;
+    if (substitutions.size > 0) mapTo = substitutions.get(outputName);
+    if (mapTo === undefined) continue;
+    for (const fragment of fragments) {
+      fragment.id = mapTo;
+      collected.push(fragment);
+    }
+  }
+  return collected;
+}

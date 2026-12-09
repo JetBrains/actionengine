@@ -1,0 +1,839 @@
+{
+  "codes": [
+    {
+      "code": "flow.barrier.after-order",
+      "family": "barrier",
+      "severity": "warning",
+      "summary": "'after' references a later step or the current statement."
+    },
+    {
+      "code": "flow.barrier.after-reads-subject",
+      "family": "barrier",
+      "severity": "error",
+      "summary": "A call argument reads an output of that call, creating a dependency cycle."
+    },
+    {
+      "code": "flow.barrier.cancel-after-wait",
+      "family": "barrier",
+      "severity": "warning",
+      "summary": "A call is cancelled after its completion has been awaited."
+    },
+    {
+      "code": "flow.barrier.carry-outside-repeat",
+      "family": "barrier",
+      "severity": "error",
+      "summary": "'<-' requires an enclosing 'repeat'."
+    },
+    {
+      "code": "flow.barrier.continuation-cycle",
+      "family": "barrier",
+      "severity": "error",
+      "summary": "A continuation completion depends on a writer it prevents."
+    },
+    {
+      "code": "flow.barrier.duplicate",
+      "family": "barrier",
+      "severity": "weak-warning",
+      "summary": "A second 'wait' or 'close' repeats an existing barrier."
+    },
+    {
+      "code": "flow.barrier.duplicate-carry",
+      "family": "barrier",
+      "severity": "error",
+      "summary": "A repeat carries the same name twice."
+    },
+    {
+      "code": "flow.barrier.duplicate-until",
+      "family": "barrier",
+      "severity": "error",
+      "summary": "A loop has multiple stop conditions."
+    },
+    {
+      "code": "flow.barrier.expression-cycle",
+      "family": "barrier",
+      "severity": "error",
+      "summary": "Expression cycle."
+    },
+    {
+      "code": "flow.barrier.scope-cycle",
+      "family": "barrier",
+      "severity": "error",
+      "summary": "A stream dependency can block a scope barrier."
+    },
+    {
+      "code": "flow.barrier.unordered-clock",
+      "family": "barrier",
+      "severity": "warning",
+      "summary": "A clock read and a flow-produced value have no defined order; add an 'after' dependency."
+    },
+    {
+      "code": "flow.barrier.until-outside-repeat",
+      "family": "barrier",
+      "severity": "error",
+      "summary": "'until' or 'while' requires an enclosing loop."
+    },
+    {
+      "code": "flow.barrier.until-parallel",
+      "family": "barrier",
+      "severity": "error",
+      "summary": "'until' cannot determine a stop condition for parallel passes."
+    },
+    {
+      "code": "flow.barrier.value-read-twice",
+      "family": "barrier",
+      "severity": "warning",
+      "summary": "Two scalar reads in one statement consume separate stream values."
+    },
+    {
+      "code": "flow.barrier.wait-lends-node",
+      "family": "barrier",
+      "severity": "warning",
+      "summary": "'wait' or 'close' targets a node with no writers."
+    },
+    {
+      "code": "flow.barrier.wrong-carry",
+      "family": "barrier",
+      "severity": "error",
+      "summary": "A carry references a value outside its repeat state."
+    },
+    {
+      "code": "flow.form.arithmetic-type",
+      "family": "form",
+      "severity": "error",
+      "summary": "Arithmetic operands have incompatible types."
+    },
+    {
+      "code": "flow.form.bad-number",
+      "family": "form",
+      "severity": "error",
+      "summary": "Invalid numeric literal."
+    },
+    {
+      "code": "flow.form.bad-pattern",
+      "family": "form",
+      "severity": "error",
+      "summary": "Invalid 'match' pattern: unclosed hole, unknown kind, or duplicate hole name."
+    },
+    {
+      "code": "flow.form.constant-cycle",
+      "family": "form",
+      "severity": "error",
+      "summary": "Module constants have a dependency cycle."
+    },
+    {
+      "code": "flow.form.constant-depth",
+      "family": "form",
+      "severity": "error",
+      "summary": "Module constant dependencies exceed the safe depth."
+    },
+    {
+      "code": "flow.form.constant-initializer",
+      "family": "form",
+      "severity": "error",
+      "summary": "A module constant initializer is not a closed value expression."
+    },
+    {
+      "code": "flow.form.constant-type",
+      "family": "form",
+      "severity": "error",
+      "summary": "A constant does not fit its declared type."
+    },
+    {
+      "code": "flow.form.constant-value",
+      "family": "form",
+      "severity": "error",
+      "summary": "A local constant initializer is not one scalar value."
+    },
+    {
+      "code": "flow.form.continuation-grouping",
+      "family": "form",
+      "severity": "error",
+      "summary": "A transfer and broadcast need explicit unambiguous grouping."
+    },
+    {
+      "code": "flow.form.count-not-positive",
+      "family": "form",
+      "severity": "warning",
+      "summary": "A count must be positive, as in 'parallel 1' or 'skip 1'."
+    },
+    {
+      "code": "flow.form.declaration-attribute",
+      "family": "form",
+      "severity": "error",
+      "summary": "A declaration attribute is invalid or out of place."
+    },
+    {
+      "code": "flow.form.declaration-body",
+      "family": "form",
+      "severity": "error",
+      "summary": "A declaration body violates its module or flow form."
+    },
+    {
+      "code": "flow.form.declaration-conflict",
+      "family": "form",
+      "severity": "error",
+      "summary": "Callable declarations have incompatible contracts."
+    },
+    {
+      "code": "flow.form.declaration-schema-mismatch",
+      "family": "form",
+      "severity": "error",
+      "summary": "A callable implementation does not satisfy its declaration."
+    },
+    {
+      "code": "flow.form.default-on-required",
+      "family": "form",
+      "severity": "warning",
+      "summary": "A required field has an unreachable default."
+    },
+    {
+      "code": "flow.form.duplicate-field",
+      "family": "form",
+      "severity": "error",
+      "summary": "A field is declared twice in one shape."
+    },
+    {
+      "code": "flow.form.duplicate-flow",
+      "family": "form",
+      "severity": "error",
+      "summary": "Two flows in one file are declared with the same name."
+    },
+    {
+      "code": "flow.form.duplicate-header",
+      "family": "form",
+      "severity": "error",
+      "summary": "A normalized header name is declared more than once."
+    },
+    {
+      "code": "flow.form.duplicate-port",
+      "family": "form",
+      "severity": "error",
+      "summary": "A port is declared twice in one direction."
+    },
+    {
+      "code": "flow.form.duplicate-struct",
+      "family": "form",
+      "severity": "error",
+      "summary": "Two structs in one file are declared with the same name."
+    },
+    {
+      "code": "flow.form.duration-unit",
+      "family": "form",
+      "severity": "error",
+      "summary": "Invalid duration unit suffix."
+    },
+    {
+      "code": "flow.form.empty-range",
+      "family": "form",
+      "severity": "error",
+      "summary": "An empty range or reversed range bounds."
+    },
+    {
+      "code": "flow.form.field-constraint",
+      "family": "form",
+      "severity": "error",
+      "summary": "A field constraint is incompatible with its type, such as 'unique' on a scalar or 'matching' on a number."
+    },
+    {
+      "code": "flow.form.field-modifier-order",
+      "family": "form",
+      "severity": "warning",
+      "summary": "Field modifiers are out of canonical order."
+    },
+    {
+      "code": "flow.form.field-type-mismatch",
+      "family": "form",
+      "severity": "error",
+      "summary": "A field default or 'one of' value does not match its type."
+    },
+    {
+      "code": "flow.form.forward-headers",
+      "family": "form",
+      "severity": "error",
+      "summary": "'headers' without the 'forward' that owns it."
+    },
+    {
+      "code": "flow.form.handle-escape",
+      "family": "form",
+      "severity": "error",
+      "summary": "A call handle cannot be embedded as data."
+    },
+    {
+      "code": "flow.form.import-context",
+      "family": "form",
+      "severity": "error",
+      "summary": "An import has invalid context or module identity."
+    },
+    {
+      "code": "flow.form.import-scope",
+      "family": "form",
+      "severity": "error",
+      "summary": "An import appears outside an allowed scope."
+    },
+    {
+      "code": "flow.form.invalid-action-target",
+      "family": "form",
+      "severity": "error",
+      "summary": "An action target has an invalid form."
+    },
+    {
+      "code": "flow.form.log-format",
+      "family": "form",
+      "severity": "error",
+      "summary": "'logf' requires a format string."
+    },
+    {
+      "code": "flow.form.log-value",
+      "family": "form",
+      "severity": "error",
+      "summary": "'log' requires a value."
+    },
+    {
+      "code": "flow.form.missing-field",
+      "family": "form",
+      "severity": "error",
+      "summary": "A value omits a required field with no default."
+    },
+    {
+      "code": "flow.form.multiple-implementations",
+      "family": "form",
+      "severity": "warning",
+      "summary": "A callable has multiple executable implementations."
+    },
+    {
+      "code": "flow.form.node-parentheses",
+      "family": "form",
+      "severity": "error",
+      "summary": "Node construction requires 'node()' or 'node(id)'."
+    },
+    {
+      "code": "flow.form.not-json-representable",
+      "family": "form",
+      "severity": "error",
+      "summary": "JSON cannot represent raw bytes; use 'packb' for binary data."
+    },
+    {
+      "code": "flow.form.not-waitable",
+      "family": "form",
+      "severity": "error",
+      "summary": "'wait' requires a waitable call, node, or stream."
+    },
+    {
+      "code": "flow.form.one-of-empty",
+      "family": "form",
+      "severity": "error",
+      "summary": "'one of' requires at least one allowed value."
+    },
+    {
+      "code": "flow.form.one-of-not-a-list",
+      "family": "form",
+      "severity": "error",
+      "summary": "'one of' requires a list of constants."
+    },
+    {
+      "code": "flow.form.optional-binding",
+      "family": "form",
+      "severity": "error",
+      "summary": "An optional binding requires an option with validated provenance."
+    },
+    {
+      "code": "flow.form.pipeline-call",
+      "family": "form",
+      "severity": "error",
+      "summary": "A pipeline invocation has an unknown or incompatible interface."
+    },
+    {
+      "code": "flow.form.port-modifier-order",
+      "family": "form",
+      "severity": "error",
+      "summary": "'stream' and 'required' follow the port type."
+    },
+    {
+      "code": "flow.form.private-type-exposed",
+      "family": "form",
+      "severity": "error",
+      "summary": "A public interface exposes a private type."
+    },
+    {
+      "code": "flow.form.repeated-modifier",
+      "family": "form",
+      "severity": "error",
+      "summary": "A modifier appears more than once."
+    },
+    {
+      "code": "flow.form.resource-limit",
+      "family": "form",
+      "severity": "error",
+      "summary": "A host-configured parsing or compilation limit was reached."
+    },
+    {
+      "code": "flow.form.scope-barrier",
+      "family": "form",
+      "severity": "error",
+      "summary": "A bare scope barrier cannot be modified or used as a value."
+    },
+    {
+      "code": "flow.form.sink-as-source",
+      "family": "form",
+      "severity": "error",
+      "summary": "A continuation sink cannot be read or carried as payload."
+    },
+    {
+      "code": "flow.form.stage-argument",
+      "family": "form",
+      "severity": "error",
+      "summary": "A stage argument is missing or has the wrong form."
+    },
+    {
+      "code": "flow.form.statement-as-value",
+      "family": "form",
+      "severity": "error",
+      "summary": "A statement is used where an expression is required."
+    },
+    {
+      "code": "flow.form.struct-shadows-builtin",
+      "family": "form",
+      "severity": "error",
+      "summary": "A struct is named after a built-in type, which nothing could then write."
+    },
+    {
+      "code": "flow.form.unbounded-repeat",
+      "family": "form",
+      "severity": "error",
+      "summary": "'repeat' requires 'until', 'while', or 'max'."
+    },
+    {
+      "code": "flow.form.unconditional-abort",
+      "family": "form",
+      "severity": "error",
+      "summary": "A top-level 'abort' has no condition, 'after', or data-dependent argument, so it can run immediately."
+    },
+    {
+      "code": "flow.form.unconditional-cancel",
+      "family": "form",
+      "severity": "error",
+      "summary": "A 'cancel' at the top of a flow's body with no 'after': it runs at once rather than where it is written."
+    },
+    {
+      "code": "flow.form.unconditional-fail",
+      "family": "form",
+      "severity": "error",
+      "summary": "A top-level 'fail' has no condition, 'after', or data-dependent argument, so it can run immediately."
+    },
+    {
+      "code": "flow.form.unconditional-log",
+      "family": "form",
+      "severity": "error",
+      "summary": "A top-level 'log' has no condition, 'after', or data-dependent argument, so it can run immediately."
+    },
+    {
+      "code": "flow.form.unconditional-logf",
+      "family": "form",
+      "severity": "error",
+      "summary": "A top-level 'logf' has no condition, 'after', or data-dependent argument, so it can run immediately."
+    },
+    {
+      "code": "flow.form.unknown-builtin",
+      "family": "form",
+      "severity": "error",
+      "summary": "A function name does not match a Flow built-in."
+    },
+    {
+      "code": "flow.form.unknown-field",
+      "family": "form",
+      "severity": "error",
+      "summary": "A value names a field absent from its declared shape."
+    },
+    {
+      "code": "flow.form.unknown-log-level",
+      "family": "form",
+      "severity": "error",
+      "summary": "Unknown 'log' level."
+    },
+    {
+      "code": "flow.form.unknown-stage",
+      "family": "form",
+      "severity": "error",
+      "summary": "Unknown pipeline stage."
+    },
+    {
+      "code": "flow.form.unknown-status-code",
+      "family": "form",
+      "severity": "error",
+      "summary": "'fail' requires a canonical status code, number, or bound value."
+    },
+    {
+      "code": "flow.form.unknown-type",
+      "family": "form",
+      "severity": "error",
+      "summary": "A type that is neither built in, nor a shape the file declares, nor written as a registry tag or a quoted mimetype."
+    },
+    {
+      "code": "flow.form.zip-empty",
+      "family": "form",
+      "severity": "error",
+      "summary": "'zip' requires at least one input stream."
+    },
+    {
+      "code": "flow.name.ambiguous-implementation",
+      "family": "name",
+      "severity": "error",
+      "summary": "A callable name resolves to multiple implementations."
+    },
+    {
+      "code": "flow.name.call-as-stream",
+      "family": "name",
+      "severity": "error",
+      "summary": "A call is used as a stream; select an output port."
+    },
+    {
+      "code": "flow.name.constant-reassignment",
+      "family": "name",
+      "severity": "error",
+      "summary": "A constant cannot be reassigned."
+    },
+    {
+      "code": "flow.name.discard-bound",
+      "family": "name",
+      "severity": "error",
+      "summary": "'_' is a discard target and cannot bind a name."
+    },
+    {
+      "code": "flow.name.discard-read",
+      "family": "name",
+      "severity": "error",
+      "summary": "'_' discards its value and cannot be read."
+    },
+    {
+      "code": "flow.name.import-alias-conflict",
+      "family": "name",
+      "severity": "error",
+      "summary": "An import alias conflicts with another binding."
+    },
+    {
+      "code": "flow.name.import-shadowing",
+      "family": "name",
+      "severity": "warning",
+      "summary": "An import shadows an existing binding."
+    },
+    {
+      "code": "flow.name.it-outside-stage",
+      "family": "name",
+      "severity": "error",
+      "summary": "'it' requires a stage that binds the current value."
+    },
+    {
+      "code": "flow.name.module-not-found",
+      "family": "name",
+      "severity": "error",
+      "summary": "An imported module cannot be resolved."
+    },
+    {
+      "code": "flow.name.no-status",
+      "family": "name",
+      "severity": "error",
+      "summary": "A status is requested from a value without status."
+    },
+    {
+      "code": "flow.name.not-a-call",
+      "family": "name",
+      "severity": "error",
+      "summary": "'cancel' requires a call handle."
+    },
+    {
+      "code": "flow.name.not-a-stream",
+      "family": "name",
+      "severity": "error",
+      "summary": "A pipeline source must be readable."
+    },
+    {
+      "code": "flow.name.not-writable",
+      "family": "name",
+      "severity": "error",
+      "summary": "A destination is not writable, such as an 'in' port, call output, or barrier."
+    },
+    {
+      "code": "flow.name.private-member",
+      "family": "name",
+      "severity": "error",
+      "summary": "A member is private to its module."
+    },
+    {
+      "code": "flow.name.taken",
+      "family": "name",
+      "severity": "error",
+      "summary": "A name is bound twice in one scope."
+    },
+    {
+      "code": "flow.name.unknown",
+      "family": "name",
+      "severity": "error",
+      "summary": "A name has no preceding binding in this scope."
+    },
+    {
+      "code": "flow.name.unknown-call",
+      "family": "name",
+      "severity": "error",
+      "summary": "A qualified invocation has no matching callable contract."
+    },
+    {
+      "code": "flow.name.unknown-node-map",
+      "family": "name",
+      "severity": "error",
+      "summary": "A node map is referenced before its 'nodes' declaration."
+    },
+    {
+      "code": "flow.name.unknown-port",
+      "family": "name",
+      "severity": "error",
+      "summary": "A called action does not declare this port."
+    },
+    {
+      "code": "flow.name.unresolved-declaration",
+      "family": "name",
+      "severity": "error",
+      "summary": "A declared callable has no matching implementation."
+    },
+    {
+      "code": "flow.schema.not-a-record",
+      "family": "form",
+      "severity": "warning",
+      "summary": "A JSON Schema cannot be represented as a Flow struct."
+    },
+    {
+      "code": "flow.schema.unsupported-keyword",
+      "family": "form",
+      "severity": "warning",
+      "summary": "A JSON Schema contains a constraint without a Flow spelling."
+    },
+    {
+      "code": "flow.sequence.conflicting-access",
+      "family": "sequence",
+      "severity": "error",
+      "summary": "Parallel accesses require a deterministic order."
+    },
+    {
+      "code": "flow.sequence.impossible",
+      "family": "sequence",
+      "severity": "warning",
+      "summary": "A stage sequence cannot produce the requested result, such as 'first 0' or dropping from a single value."
+    },
+    {
+      "code": "flow.sequence.lossy-conversion",
+      "family": "sequence",
+      "severity": "warning",
+      "summary": "A constant conversion loses precision or falls back to zero."
+    },
+    {
+      "code": "flow.sequence.redundant-declaration",
+      "family": "sequence",
+      "severity": "information",
+      "summary": "Redundant declaration."
+    },
+    {
+      "code": "flow.sequence.redundant-definition",
+      "family": "sequence",
+      "severity": "information",
+      "summary": "Redundant definition."
+    },
+    {
+      "code": "flow.sequence.redundant-import",
+      "family": "sequence",
+      "severity": "information",
+      "summary": "Redundant import."
+    },
+    {
+      "code": "flow.sequence.redundant-parentheses",
+      "family": "sequence",
+      "severity": "information",
+      "summary": "Redundant parentheses."
+    },
+    {
+      "code": "flow.sequence.redundant-stage",
+      "family": "sequence",
+      "severity": "weak-warning",
+      "summary": "A stage has no effect after a reduction or repeated reshape."
+    },
+    {
+      "code": "flow.sequence.rename-graph-boundary",
+      "family": "sequence",
+      "severity": "information",
+      "summary": "A source rename covers only the supplied module graph."
+    },
+    {
+      "code": "flow.sequence.scalar-rvalue-read",
+      "family": "sequence",
+      "severity": "information",
+      "summary": "A scalar read consumes one value from a stream."
+    },
+    {
+      "code": "flow.sequence.schema-refined",
+      "family": "sequence",
+      "severity": "information",
+      "summary": "A declaration refines the callable schema."
+    },
+    {
+      "code": "flow.sequence.schema-refinement-unproven",
+      "family": "sequence",
+      "severity": "information",
+      "summary": "Schema refinement cannot be established statically."
+    },
+    {
+      "code": "flow.sequence.skip-count-target",
+      "family": "sequence",
+      "severity": "error",
+      "summary": "Counted 'skip' requires a port or node; use '| drop n' for a pipeline."
+    },
+    {
+      "code": "flow.syntax.constant-required",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "A constant is required in this position."
+    },
+    {
+      "code": "flow.syntax.invalid-unicode-string",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "A string literal must decode to valid UTF-8."
+    },
+    {
+      "code": "flow.syntax.malformed-escape",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "A string or byte literal has an invalid escape."
+    },
+    {
+      "code": "flow.syntax.nesting-too-deep",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "Expression or block nesting exceeds the parser limit."
+    },
+    {
+      "code": "flow.syntax.non-ascii-byte-literal",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "A byte literal needs ASCII source characters."
+    },
+    {
+      "code": "flow.syntax.shorthand-argument",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "An action argument shorthand requires a single name."
+    },
+    {
+      "code": "flow.syntax.statement-end",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "Unexpected text after a complete statement."
+    },
+    {
+      "code": "flow.syntax.suspicious-escape",
+      "family": "syntax",
+      "severity": "warning",
+      "summary": "A quoted string escape resembles regex syntax and loses its backslash."
+    },
+    {
+      "code": "flow.syntax.unclosed",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "Unclosed flow, block, call, list, or object."
+    },
+    {
+      "code": "flow.syntax.unexpected",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "Unexpected token in this grammatical position."
+    },
+    {
+      "code": "flow.syntax.unexpected-character",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "Invalid character in Flow source."
+    },
+    {
+      "code": "flow.syntax.ungrouped-pipeline",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "A value position needs parentheses around a pipeline."
+    },
+    {
+      "code": "flow.syntax.unsupported-operator",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "Flow uses word operators instead of &&, ||, or !."
+    },
+    {
+      "code": "flow.syntax.unterminated-string",
+      "family": "syntax",
+      "severity": "error",
+      "summary": "Unterminated string literal."
+    },
+    {
+      "code": "flow.unused.barrier-name",
+      "family": "unused",
+      "severity": "weak-warning",
+      "summary": "An unread barrier name; the barrier still executes."
+    },
+    {
+      "code": "flow.unused.header",
+      "family": "unused",
+      "severity": "weak-warning",
+      "summary": "A header alias has no reads."
+    },
+    {
+      "code": "flow.unused.import",
+      "family": "unused",
+      "severity": "weak-warning",
+      "summary": "An import has no references."
+    },
+    {
+      "code": "flow.unused.loop-variable",
+      "family": "unused",
+      "severity": "weak-warning",
+      "summary": "A 'for' variable has no reads."
+    },
+    {
+      "code": "flow.unused.node-map",
+      "family": "unused",
+      "severity": "weak-warning",
+      "summary": "A node map has no placements."
+    },
+    {
+      "code": "flow.unused.output-port",
+      "family": "unused",
+      "severity": "warning",
+      "summary": "An 'out' port has no writes and produces no values."
+    },
+    {
+      "code": "flow.unused.pipeline-call",
+      "family": "unused",
+      "severity": "warning",
+      "summary": "An unread pipeline does not start its run/call invocations."
+    },
+    {
+      "code": "flow.unused.struct",
+      "family": "unused",
+      "severity": "weak-warning",
+      "summary": "A struct has no references from ports, casts, or other structs."
+    },
+    {
+      "code": "flow.unused.try-pipe",
+      "family": "unused",
+      "severity": "weak-warning",
+      "summary": "A 'try' pipe whose outcome nothing reads: a failure truncates its destination and every reader sees an ordinary end."
+    },
+    {
+      "code": "flow.unused.try-status",
+      "family": "unused",
+      "severity": "weak-warning",
+      "summary": "A 'try' whose status nothing reads: a failure leaves the ports it feeds silently empty."
+    },
+    {
+      "code": "flow.unused.value",
+      "family": "unused",
+      "severity": "warning",
+      "summary": "An initialized value has no reads."
+    }
+  ],
+  "format": "flow.codes/v1"
+}

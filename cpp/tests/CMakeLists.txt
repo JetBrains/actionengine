@@ -1,0 +1,192 @@
+# Copyright 2026 The A11 Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+add_executable(a11_core_test
+  byte_chunking_test.cc
+  data_json_test.cc
+  data_types_test.cc
+  json_codec_test.cc
+  msgpack_decode_test.cc
+  msgpack_writer_encoding_test.cc
+  string_codec_test.cc
+  uuid_test.cc
+  future_test.cc
+  http1_codec_test.cc
+  http1_connection_test.cc
+  http2_test.cc
+  http2_concurrency_test.cc
+  http_url_test.cc
+  http_fetch_test.cc
+  http_connection_pool_test.cc
+  http_download_test.cc
+  http_sse_wire_stream_test.cc
+  signalling_test.cc
+  webrtc_wire_stream_test.cc
+  multiplexed_binary_channel_test.cc
+  path_mtu_test.cc
+  websocket_signalling_test.cc
+  chunk_store_reader_test.cc
+  chunk_store_reader_wedge_test.cc
+  fiber_reaping_test.cc
+  remote_call_wedge_test.cc
+  chunk_store_writer_test.cc
+  async_node_test.cc
+  action_test.cc
+  action_log_test.cc
+  actions_describe_test.cc
+  exception_boundary_test.cc
+  service_test.cc
+  session_test.cc
+  in_process_wire_stream_test.cc
+  wire_stream_with_recv_test.cc
+  websocket_wire_stream_test.cc
+  local_chunk_store_test.cc
+  obs_trace_context_test.cc
+  obs_tracer_test.cc
+  obs_action_span_test.cc
+  obs_session_stream_test.cc)
+# a11::allocator so the suite runs against the allocator the executables ship
+# with: swapping malloc under a fiber runtime is exactly the kind of change that
+# should be exercised by 200-odd tests rather than only by the benchmark.
+target_link_libraries(
+  a11_core_test PRIVATE a11::concurrency a11::data a11::net a11::nodes
+                        a11::stores a11::actions a11::service a11::obs
+                        GTest::gtest_main a11::warnings a11::allocator
+                        nlohmann_json::nlohmann_json)
+add_test(NAME a11_core_test COMMAND a11_core_test)
+
+# The Flow language has its own test binary to check its dependency boundary.
+add_executable(a11_flow_test
+  flow_complete_test.cc
+  flow_diagnostic_test.cc
+  flow_discover_test.cc
+  flow_dto_test.cc
+  flow_emit_json_test.cc
+  flow_highlight_test.cc
+  flow_inspect_test.cc
+  flow_format_test.cc
+  flow_module_test.cc
+  flow_lexer_test.cc
+  flow_navigate_test.cc
+  flow_offsets_test.cc
+  flow_parser_test.cc
+  flow_pattern_test.cc
+  flow_resolve_test.cc)
+target_link_libraries(
+  a11_flow_test PRIVATE a11::flow_lang GTest::gtest_main a11::warnings)
+add_test(NAME a11_flow_test COMMAND a11_flow_test)
+
+# The executing half, which does link the node and action layers. Kept out of
+# a11_flow_test: the language tests run without the executing half.
+add_executable(a11_flow_runtime_test
+  flow_interactive_test.cc
+  flow_runtime_test.cc
+  flow_frame_test.cc
+  flow_shape_test.cc
+  flow_values_test.cc)
+target_link_libraries(
+  a11_flow_runtime_test PRIVATE a11::flow_runtime GTest::gtest_main
+                                a11::warnings)
+add_test(NAME a11_flow_runtime_test COMMAND a11_flow_runtime_test)
+
+if (A11_BUILD_REDIS)
+  add_executable(a11_redis_test
+    redis_client_test.cc
+    redis_chunk_store_test.cc)
+  target_link_libraries(
+    a11_redis_test PRIVATE a11::concurrency a11::data a11::redis a11::stores
+                           GTest::gtest_main a11::warnings)
+  add_test(NAME a11_redis_test COMMAND a11_redis_test)
+endif ()
+
+if (A11_BUILD_SQLITE)
+  add_executable(a11_sqlite_test
+    sqlite_chunk_store_test.cc)
+  target_include_directories(a11_sqlite_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+  target_link_libraries(
+    a11_sqlite_test PRIVATE a11::concurrency a11::data a11::stores
+                            GTest::gtest_main a11::warnings)
+  add_test(NAME a11_sqlite_test COMMAND a11_sqlite_test)
+endif ()
+
+if (A11_BUILD_HTTP)
+  # The HTTP Actions, against a real Http2Server. Its own executable because
+  # a11::http_actions is the only thing under test and a focused link line is
+  # what proves that.
+  add_executable(a11_http_actions_test
+    http_actions_test.cc)
+  target_link_libraries(
+    a11_http_actions_test PRIVATE a11::http_actions a11::actions a11::concurrency
+                                  a11::data a11::net a11::nodes a11::stores
+                                  GTest::gtest_main a11::warnings)
+  add_test(NAME a11_http_actions_test COMMAND a11_http_actions_test)
+
+  # Pins the renderer pipe wait to cooperative behavior with one worker.
+  add_executable(a11_web_render_concurrency_test
+    web_render_concurrency_test.cc)
+  target_link_libraries(
+    a11_web_render_concurrency_test PRIVATE a11::http_actions a11::concurrency
+                                            GTest::gtest a11::warnings)
+  add_test(NAME a11_web_render_concurrency_test
+           COMMAND a11_web_render_concurrency_test)
+endif ()
+
+if (A11_BUILD_FLOW_ACTIONS)
+  # The Flow standard library. Its own executable for the same reason the HTTP
+  # one has its own: a focused link line is the proof that these actions sit on
+  # top of a11::actions and drag nothing else in with them.
+  add_executable(a11_flow_actions_test
+    flow_actions_test.cc)
+  target_link_libraries(
+    a11_flow_actions_test PRIVATE a11::flow_actions a11::actions
+                                  a11::concurrency a11::data a11::nodes
+                                  a11::stores GTest::gtest_main a11::warnings)
+  add_test(NAME a11_flow_actions_test COMMAND a11_flow_actions_test)
+endif ()
+
+if (A11_BUILD_AUDIO)
+  add_executable(a11_audio_test
+    audio_buffer_test.cc
+    audio_input_test.cc
+    audio_processing_test.cc
+    sample_ring_test.cc
+    speech_recognizer_test.cc)
+  target_link_libraries(
+    a11_audio_test PRIVATE a11::audio a11::concurrency GTest::gtest_main
+                           a11::warnings)
+  add_test(NAME a11_audio_test COMMAND a11_audio_test)
+
+  add_executable(a11_audio_actions_test
+    audio_serialization_test.cc
+    audio_actions_test.cc
+    audio_model_registry_test.cc
+    serial_tags_test.cc)
+  target_link_libraries(
+    a11_audio_actions_test PRIVATE a11::audio_actions a11::actions a11::audio
+                                   a11::concurrency a11::data a11::net
+                                   a11::nodes GTest::gtest_main a11::warnings)
+  add_test(NAME a11_audio_actions_test COMMAND a11_audio_actions_test)
+endif ()
+
+if(A11_BUILD_JVM)
+  add_executable(a11_jvm_test jvm_bridge_test.cc)
+  target_link_libraries(a11_jvm_test PRIVATE a11_jvm_runtime GTest::gtest_main)
+  target_compile_options(a11_jvm_test PRIVATE
+      $<$<CXX_COMPILER_ID:AppleClang,Clang,GNU>:-fno-exceptions>)
+  add_test(NAME a11_jvm_test COMMAND a11_jvm_test)
+endif()
+
+add_executable(a11_llm_context_test llm_context_transform_test.cc)
+target_link_libraries(a11_llm_context_test PRIVATE a11::llm_context GTest::gtest_main a11::warnings)
+add_test(NAME a11_llm_context_test COMMAND a11_llm_context_test)

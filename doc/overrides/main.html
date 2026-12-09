@@ -1,0 +1,40 @@
+<!--
+ Copyright 2026 The A11 Authors
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="A11">
+  <meta property="og:title"
+        content="{{ page.title | default(config.site_name, true) }}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  <meta property="og:image"
+        content="{{ config.site_url }}assets/a11-docs-social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt"
+        content="A11 Documentation. Build AI applications like normal software.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image"
+        content="{{ config.site_url }}assets/a11-docs-social-card.png">
+  <meta name="twitter:image:alt"
+        content="A11 Documentation. Build AI applications like normal software.">
+  <meta name="a11-analytics-endpoint"
+        content="{{ config.extra.analytics_endpoint }}">
+{% endblock %}

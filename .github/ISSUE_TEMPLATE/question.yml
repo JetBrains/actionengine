@@ -1,0 +1,49 @@
+# Copyright 2026 The A11 Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: Question or friction
+description: Ask for help or report something that made A11 hard to adopt.
+title: "[Question]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying A11. Specific points of friction help improve the
+        library and its documentation.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to build?
+      description: Describe the agent, API, model service, or pipeline.
+      placeholder: I want to...
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Where are you blocked?
+      description: Include the command, API, or guide you reached.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Relevant output or code
+      description: Remove credentials and private data before pasting.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: A11 version and environment
+      placeholder: a11-kit 0.5.0, Python 3.12, macOS arm64

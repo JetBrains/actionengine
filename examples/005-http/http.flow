@@ -1,0 +1,118 @@
+# Copyright 2026 The A11 Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# HTTP as separate streams.
+#
+# An ordinary HTTP client hands you one Response object because its language
+# gives it nothing better to hand you: headers, body and trailers are one value
+# that is only complete at the end. `make_http_request` has a port per concern,
+# and these flows are about what that buys.
+
+# The easy case first: a document, as text.
+#
+# `web-fetch` is the adapter, shaped like `fetch()`. A 4xx is not a failure here
+# -- `ok` says so and the error document is still readable, which is what you
+# want from an API that explains itself in its 422 body.
+flow read-a-page {
+  describe "Fetch a URL and hand back its text and its status."
+  in  url: string required "What to fetch."
+
+  out text: string "The body, as text."
+  out code: number "The response's status code."
+  out ok:   bool   "Whether the status is below 400."
+
+  page = run web-fetch(url: url)
+  page.text -> text
+  page.status_code -> code
+  page.ok -> ok
+}
+
+# Deciding before the body arrives.
+#
+# `status_code` and `headers` are written as soon as they are known -- before a
+# single body byte -- so this branches on the content type and never reads a body
+# it did not want. A buffered `Response` cannot express that: by the time you can
+# look at the status, you have already paid for the body.
+flow only-if-json {
+  describe "Read the body only when the server says it is JSON."
+  in  url: string required
+
+  out decoded:  std::json "The body, when it was JSON."
+  out declined: string    "What the server sent instead, when it was not."
+
+  http = run make_http_request(url) with "accept": "application/json"
+
+  # Headers arrive before the body and are captured once for both branches.
+  headers = take http.headers
+  string content_type = headers?["content-type"] or ""
+  if content_type == "application/json" {
+    http.body | collect | map std::join(it, "") | json -> decoded
+    "" -> declined
+  } else {
+    content_type -> declined
+  }
+}
+
+# The whole protocol, for a caller that wants all of it.
+#
+# The action produces HTTP's full result. Flow drains outputs this composition
+# does not bind; `options.omit` tells the action not to produce them.
+flow inspect-a-url {
+  describe "Everything the protocol said, on the port that carries it."
+  in  url: string required
+
+  out code:    number           "The final status."
+  out fields:  std::json stream "Every header field, in wire order."
+  out hops:    std::json stream "The redirects that were followed."
+  out digest:  std::json        "The trailer section, after the body."
+  out carried: std::json        "How the connection was carried."
+  out size:    number           "How many bytes of body arrived."
+
+  http = run make_http_request(url: url, options: {"accept_pushes": true})
+  http.status_code -> code
+  http.fields -> fields
+  http.redirects -> hops
+  http.trailers -> digest
+  http.connection -> carried
+
+  # The body is counted rather than kept: nothing here wants the bytes, and a
+  # stream that is read and dropped costs nothing to hold.
+  http.body | collect | map std::len(std::join(it, "")) -> size
+
+# Responses the server sent without being asked. Each record names a node its
+# body was streamed into, because one port cannot interleave several bodies --
+# which is exactly how HTTP/2 frames them too.
+}
+
+# A streamed upload.
+#
+# `request_body: "stream"` sends the body as it arrives rather than reading it to
+# the end first, so there is no `content-length` and no need to know the length.
+# That is the case the input port being a *stream* exists for.
+flow send-a-stream {
+  describe "POST a body assembled as it goes."
+  in  url:   string required
+  in  parts: string stream required "The body, piece by piece."
+
+  out answer: string "What the server said."
+
+  http = run make_http_request(
+    url: url,
+    method: "POST",
+    request_body: parts,
+    options: {"request_body": "stream"}
+  )
+      with "content-type": "text/plain"
+  http.body | collect | map std::join(it, "") -> answer
+}
